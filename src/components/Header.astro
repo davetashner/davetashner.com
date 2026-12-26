@@ -402,6 +402,11 @@ function isActive(href: string, currentPath: string): boolean {
 
     if (!header || !mobileMenuToggle || !mobileMenuClose || !mobileMenu) return;
 
+    const headerEl = header;
+    const toggleEl = mobileMenuToggle;
+    const closeEl = mobileMenuClose;
+    const menuEl = mobileMenu;
+
     // Handle scroll effect for sticky header
     let lastScrollY = window.scrollY;
     const scrollThreshold = 10;
@@ -410,9 +415,9 @@ function isActive(href: string, currentPath: string): boolean {
       const currentScrollY = window.scrollY;
 
       if (currentScrollY > scrollThreshold) {
-        header.classList.add('header--scrolled');
+        headerEl.classList.add('header--scrolled');
       } else {
-        header.classList.remove('header--scrolled');
+        headerEl.classList.remove('header--scrolled');
       }
 
       lastScrollY = currentScrollY;
@@ -420,29 +425,29 @@ function isActive(href: string, currentPath: string): boolean {
 
     // Mobile menu functions
     function openMobileMenu() {
-      mobileMenu.hidden = false;
+      menuEl.hidden = false;
       // Force reflow to enable transition
-      mobileMenu.offsetHeight;
-      mobileMenu.setAttribute('data-open', 'true');
-      mobileMenuToggle.setAttribute('aria-expanded', 'true');
+      menuEl.offsetHeight;
+      menuEl.setAttribute('data-open', 'true');
+      toggleEl.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
 
       // Focus the close button for accessibility
-      mobileMenuClose.focus();
+      closeEl.focus();
     }
 
     function closeMobileMenu() {
-      mobileMenu.setAttribute('data-open', 'false');
-      mobileMenuToggle.setAttribute('aria-expanded', 'false');
+      menuEl.setAttribute('data-open', 'false');
+      toggleEl.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
 
       // Return focus to toggle button
-      mobileMenuToggle.focus();
+      toggleEl.focus();
 
       // Hide after transition
       setTimeout(() => {
-        if (mobileMenu.getAttribute('data-open') === 'false') {
-          mobileMenu.hidden = true;
+        if (menuEl.getAttribute('data-open') === 'false') {
+          menuEl.hidden = true;
         }
       }, 300);
     }
@@ -451,7 +456,7 @@ function isActive(href: string, currentPath: string): boolean {
     function handleKeyDown(event: KeyboardEvent) {
       if (
         event.key === 'Escape' &&
-        mobileMenu.getAttribute('data-open') === 'true'
+        menuEl.getAttribute('data-open') === 'true'
       ) {
         closeMobileMenu();
       }

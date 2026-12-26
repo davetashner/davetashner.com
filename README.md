@@ -16,7 +16,7 @@ Personal website and blog built with Astro, Tailwind CSS, and TypeScript. Featur
 
 ### Prerequisites
 
-- Node.js 20 or later
+- Node.js 22.23.4 or later (Node.js 24 recommended)
 - npm
 
 ### Installation

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Enable class-based dark mode (.dark on html) for Tailwind v4 dark: utilities */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ==========================================================================
    Design System - Modern Gradient Theme
    Personal site with light/dark mode support

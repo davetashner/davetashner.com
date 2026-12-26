@@ -12,7 +12,7 @@ test.describe('Home Page', () => {
   test('should display hero section with name', async ({ page }) => {
     const heroTitle = page.locator('.hero-title');
     await expect(heroTitle).toBeVisible();
-    await expect(heroTitle).toContainText('Dave Tashner');
+    await expect(heroTitle).toContainText("Hi, I'm Dave");
   });
 
   test('should display hero tagline', async ({ page }) => {

@@ -144,8 +144,11 @@ test.describe('Mobile Menu', () => {
       .getByRole('link', { name: 'Blog' });
     await blogLink.click();
 
-    // Menu should close on navigation
-    await expect(mobileMenu).toHaveAttribute('data-open', 'false');
+    // Menu should be closed after navigation
+    await expect(page).toHaveURL(/\/blog/);
+    await expect(mobileMenu).toBeHidden();
+    await expect(mobileMenu).not.toHaveAttribute('data-open', 'true');
+    await expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('should focus close button when menu opens', async ({ page }) => {

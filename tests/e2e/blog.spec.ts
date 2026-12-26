@@ -89,7 +89,7 @@ test.describe('Blog Post Page', () => {
       await expect(page).toHaveURL(/\/blog\/.+/);
 
       // Verify post content elements exist
-      const postTitle = page.locator('h1');
+      const postTitle = page.locator('h1.article-title');
       await expect(postTitle).toBeVisible();
 
       const article = page.locator('article');
