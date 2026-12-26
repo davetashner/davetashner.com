@@ -82,9 +82,11 @@
 
     if (!themeToggle) return;
 
+    const toggleButton = themeToggle;
+
     function updateAriaLabel() {
       const isDark = document.documentElement.classList.contains('dark');
-      themeToggle.setAttribute(
+      toggleButton.setAttribute(
         'aria-label',
         isDark ? 'Switch to light mode' : 'Switch to dark mode'
       );
